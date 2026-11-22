@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [web,life]
+lang: zh
 ---
 
 前天群友[武少](http://weibo.com/ranxiangzi)推荐了一个特别廉价的VPS服务，因为配置低，所以价格特别便宜，于是就点进去看了一下：[http://www.sentris.net/billing/aff.php?aff=245&pid=794](http://www.sentris.net/billing/aff.php?aff=245&pid=794)，果然配置低的吓人，但是据测试开个ss服务只要30M内存，所以我也心动了。

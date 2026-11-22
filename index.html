@@ -5,13 +5,28 @@ title: "- who is exploring new worlds!"
 
 <div class="posts-grid">
 {% for post in paginator.posts %}
+    {% assign post_key = post.path | split: '/' | last | remove: '.md' %}
+    {% assign post_translations = site.translations | where: "ref", post_key %}
     <article class="post-card">
         <a href="{{ post.url }}" class="post-card-link">
             <h2 class="post-title">{{ post.title }}</h2>
+            {% if post_translations.size > 0 %}
+            <div class="post-translations">
+                {% for t in post_translations %}
+                <div class="post-translation-item">
+                    <span class="post-translation-badge">{% if t.lang == "zh" %}中文{% elsif t.lang == "en" %}EN{% else %}{{ t.lang | upcase }}{% endif %}{% if t.translation_type == "ai" %} · AI{% elsif t.translation_type == "ai-edited" %} · AI+{% endif %}</span>
+                    <span class="post-translation-title">{{ t.title }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
             <p class="post-subtitle">{{ post.subtitle }}</p>
             <div class="post-meta">
                 <span><i class="far fa-user"></i> {{ post.author }}</span>
                 <span><i class="far fa-calendar"></i> {{ post.date | date: "%b %d, %Y" }}</span>
+                {% if post_translations.size > 0 %}
+                <span class="post-meta-lang"><i class="fas fa-language"></i> {% if post.lang == "zh" %}中文{% elsif post.lang == "en" %}EN{% else %}Original{% endif %} / {% for t in post_translations %}{% if t.lang == "zh" %}中文{% elsif t.lang == "en" %}EN{% else %}{{ t.lang | upcase }}{% endif %}{% unless forloop.last %} / {% endunless %}{% endfor %}</span>
+                {% endif %}
             </div>
         </a>
     </article>

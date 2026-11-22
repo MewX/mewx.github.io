@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [life]
+lang: en
 ---
 
 ## My Most Verbose Backgrounds

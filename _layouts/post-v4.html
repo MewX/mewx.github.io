@@ -1,5 +1,9 @@
+{% assign post_key = page.path | split: '/' | last | remove: '.md' %}
+{% assign post_translations = site.translations | where: "ref", post_key %}
+{% assign orig_lang = page.lang | default: "zh" %}
+{% if orig_lang == "en" %}{% assign html_lang = "en" %}{% else %}{% assign html_lang = "zh-CN" %}{% endif %}
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{{ html_lang }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -317,6 +321,146 @@
         margin: 2rem 0;
     }
 
+    /* Bilingual Switcher & Translation Notice */
+    .post-lang-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        padding: 0.65rem 0.9rem;
+        margin-bottom: 2.25rem;
+        background: #faf5fc;
+        border: 1px solid rgba(156, 39, 176, 0.16);
+        border-radius: 14px;
+        font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    .post-lang-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #6a1b9a;
+    }
+
+    .post-lang-buttons {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+    }
+
+    .post-lang-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.42rem 0.9rem;
+        border: 1px solid rgba(156, 39, 176, 0.22);
+        border-radius: 999px;
+        background: white;
+        color: var(--text-dark);
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .post-lang-btn:hover {
+        border-color: #9c27b0;
+        background: rgba(156, 39, 176, 0.06);
+        color: #6a1b9a;
+    }
+
+    .post-lang-btn.is-active {
+        background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+        border-color: transparent;
+        color: white;
+        box-shadow: 0 3px 10px rgba(156, 39, 176, 0.28);
+    }
+
+    .post-lang-tag {
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.1rem 0.42rem;
+        border-radius: 999px;
+        background: rgba(156, 39, 176, 0.1);
+        color: #7b1fa2;
+    }
+
+    .post-lang-btn.is-active .post-lang-tag {
+        background: rgba(255, 255, 255, 0.22);
+        color: white;
+    }
+
+    .translation-notice {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem 1rem;
+        padding: 0.9rem 1.2rem;
+        margin-bottom: 2rem;
+        background: rgba(156, 39, 176, 0.06);
+        border-left: 4px solid #9c27b0;
+        border-radius: 0 10px 10px 0;
+        font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--text-dark);
+    }
+
+    .translation-notice-text {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        flex: 1 1 260px;
+    }
+
+    .translation-notice-text i {
+        color: #9c27b0;
+        flex-shrink: 0;
+    }
+
+    .translation-notice-date {
+        color: var(--text-light);
+        font-size: 0.82rem;
+        margin-left: 0.25rem;
+    }
+
+    .translation-notice-link {
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #7b1fa2;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        white-space: nowrap;
+    }
+
+    .translation-notice-link:hover {
+        color: #4a148c;
+    }
+
+    .post-lang-panel[hidden] {
+        display: none;
+    }
+
+    .post-lang-panel[data-lang="zh"] {
+        font-family: 'Lora', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+        line-height: 1.9;
+    }
+
+    .post-lang-panel[data-lang="zh"] h2,
+    .post-lang-panel[data-lang="zh"] h3 {
+        font-family: 'Merriweather', 'PingFang SC', 'Hiragino Sans GB', 'Noto Serif SC', 'Microsoft YaHei', serif;
+    }
+
     /* Comments section */
     .comments-section {
         margin-top: 4rem;
@@ -399,6 +543,20 @@
             border-radius: 15px;
         }
 
+        .post-lang-bar {
+            padding: 0.65rem 0.75rem;
+        }
+
+        .post-lang-btn {
+            padding: 0.38rem 0.75rem;
+            font-size: 0.8125rem;
+        }
+
+        .translation-notice {
+            padding: 0.8rem 1rem;
+            font-size: 0.85rem;
+        }
+
         /* Two columns are too cramped on a phone - stack each row as a card */
         .post-content thead {
             position: absolute;
@@ -443,9 +601,9 @@
     <!-- Post Header -->
     <header class="post-header">
         <div class="post-header-content">
-            <h1 class="post-title">{{ page.title }}</h1>
+            <h1 class="post-title" id="postTitle">{{ page.title }}</h1>
             {% if page.subtitle %}
-            <h2 class="post-subtitle">{{ page.subtitle }}</h2>
+            <h2 class="post-subtitle" id="postSubtitle">{{ page.subtitle }}</h2>
             {% endif %}
             <div class="post-meta">
                 <i class="fas fa-user"></i> {{ page.author }}
@@ -458,7 +616,79 @@
     <!-- Post Content Section -->
     <section class="post-content-section">
         <article class="post-content">
+            {% if post_translations.size > 0 %}
+            <div class="post-lang-bar" role="region" aria-label="Post language switcher">
+                <span class="post-lang-label">
+                    <i class="fas fa-language" aria-hidden="true"></i>
+                    <span>Language / 语言</span>
+                </span>
+                <div class="post-lang-buttons">
+                    <button type="button" class="post-lang-btn is-active" data-lang-switch="{{ orig_lang | escape }}" aria-pressed="true">
+                        <span>{% if orig_lang == "zh" %}中文{% elsif orig_lang == "en" %}English{% else %}{{ orig_lang | upcase }}{% endif %}</span>
+                        <span class="post-lang-tag">{% if orig_lang == "zh" %}原文{% else %}Original{% endif %}</span>
+                    </button>
+                    {% for t in post_translations %}
+                    <button type="button" class="post-lang-btn" data-lang-switch="{{ t.lang | escape }}" aria-pressed="false">
+                        <span>{% if t.lang == "zh" %}中文{% elsif t.lang == "en" %}English{% else %}{{ t.lang | upcase }}{% endif %}</span>
+                        <span class="post-lang-tag">
+                            {%- if t.lang == "zh" -%}
+                                {%- if t.translation_type == "human" -%}人工译{%- elsif t.translation_type == "ai-edited" -%}AI · 校{%- else -%}AI 译{%- endif -%}
+                            {%- else -%}
+                                {%- if t.translation_type == "human" -%}Translated{%- elsif t.translation_type == "ai-edited" -%}AI · Edited{%- else -%}AI{%- endif -%}
+                            {%- endif -%}
+                        </span>
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="post-lang-panel is-active" data-lang="{{ orig_lang | escape }}" data-is-original="true" data-title="{{ page.title | escape }}" data-subtitle="{{ page.subtitle | default: '' | escape }}">
+                {{ content }}
+            </div>
+
+            {% for t in post_translations %}
+            <div class="post-lang-panel" data-lang="{{ t.lang | escape }}" data-is-original="false" data-title="{{ t.title | escape }}" data-subtitle="{{ t.subtitle | default: '' | escape }}" hidden>
+                <div class="translation-notice">
+                    <span class="translation-notice-text">
+                        {% if t.translation_type == "human" %}
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                        {% else %}
+                        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+                        {% endif %}
+                        <span>
+                            {% if t.lang == "zh" %}
+                                {% if t.translation_type == "human" %}
+                                    本文为作者手动翻译的中文版本。
+                                {% elsif t.translation_type == "ai-edited" %}
+                                    本文由 AI{% if t.translation_model %}（{{ t.translation_model }}）{% endif %}辅助翻译并经作者校对润色。
+                                {% else %}
+                                    本文由 AI{% if t.translation_model %}（{{ t.translation_model }}）{% endif %}翻译自{% if orig_lang == "en" %}英文{% endif %}原文，部分表达可能存在细微偏差。
+                                {% endif %}
+                            {% else %}
+                                {% if t.translation_type == "human" %}
+                                    This English version was manually translated by the author from the original{% if orig_lang == "zh" %} Chinese{% endif %} post.
+                                {% elsif t.translation_type == "ai-edited" %}
+                                    This English version was AI-translated{% if t.translation_model %} ({{ t.translation_model }}){% endif %} and reviewed by the author.
+                                {% else %}
+                                    This English version was translated by AI{% if t.translation_model %} ({{ t.translation_model }}){% endif %} from the original{% if orig_lang == "zh" %} Chinese{% endif %} post; some nuances may vary.
+                                {% endif %}
+                            {% endif %}
+                            {% if t.translation_date %}
+                            <span class="translation-notice-date">({{ t.translation_date }})</span>
+                            {% endif %}
+                        </span>
+                    </span>
+                    <button type="button" class="translation-notice-link" data-lang-switch="{{ orig_lang | escape }}">
+                        {% if t.lang == "zh" %}查看原文 →{% else %}Read original ({% if orig_lang == "zh" %}中文{% else %}{{ orig_lang | upcase }}{% endif %}) →{% endif %}
+                    </button>
+                </div>
+                {% capture baseurl_token %}{% raw %}{{ site.baseurl }}{% endraw %}{% endcapture %}
+                {{ t.content | replace: baseurl_token, site.baseurl | markdownify }}
+            </div>
+            {% endfor %}
+            {% else %}
             {{ content }}
+            {% endif %}
 
             <div class="comments-section">
                 <!-- Disqus Board -->
@@ -514,8 +744,109 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
 
-    <!-- Live Photos support -->
+    <!-- Live Photos & Bilingual Switcher support -->
     <script src="{{ site.baseurl }}/js/laphs.min.js"></script>
-    <script type="text/javascript">LivePhotos.initialize();</script>
+    <script type="text/javascript">
+        (function() {
+            const panels = Array.from(document.querySelectorAll('.post-lang-panel'));
+            if (panels.length === 0) {
+                if (window.LivePhotos) {
+                    LivePhotos.initialize();
+                }
+                return;
+            }
+
+            const panelsByLang = new Map();
+            let origLang = panels[0].dataset.lang || 'zh';
+            panels.forEach(function(panel) {
+                const lang = panel.dataset.lang;
+                if (lang) {
+                    panelsByLang.set(lang, panel);
+                    if (panel.dataset.isOriginal === 'true') {
+                        origLang = lang;
+                    }
+                }
+            });
+
+            const titleEl = document.getElementById('postTitle');
+            const subtitleEl = document.getElementById('postSubtitle');
+            const switchBtns = Array.from(document.querySelectorAll('.post-lang-btn[data-lang-switch]'));
+            const inlineSwitchers = Array.from(document.querySelectorAll('.translation-notice-link[data-lang-switch]'));
+
+            function initPanelMedia(panel) {
+                if (!panel) return;
+                if (window.LivePhotos && panel.dataset.livePhotosInit !== 'true') {
+                    const liveImgs = panel.querySelectorAll('img[data-live-photo]');
+                    if (liveImgs.length > 0) {
+                        LivePhotos.initialize(liveImgs);
+                    }
+                    panel.dataset.livePhotosInit = 'true';
+                }
+                if (window.Prism && typeof window.Prism.highlightAllUnder === 'function') {
+                    window.Prism.highlightAllUnder(panel);
+                }
+            }
+
+            function setActiveLang(requestedLang, updateUrl) {
+                // Strictly validate against the allow-list of rendered panels
+                const targetLang = panelsByLang.has(requestedLang) ? requestedLang : origLang;
+                const activePanel = panelsByLang.get(targetLang);
+                if (!activePanel) return;
+
+                panels.forEach(function(panel) {
+                    const isTarget = panel === activePanel;
+                    panel.hidden = !isTarget;
+                    panel.classList.toggle('is-active', isTarget);
+                    if (!isTarget) {
+                        panel.querySelectorAll('video').forEach(function(video) {
+                            if (!video.paused) {
+                                video.pause();
+                            }
+                        });
+                    }
+                });
+
+                switchBtns.forEach(function(btn) {
+                    const isActive = btn.dataset.langSwitch === targetLang;
+                    btn.classList.toggle('is-active', isActive);
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+
+                const nextTitle = activePanel.dataset.title || '';
+                if (titleEl && nextTitle) {
+                    titleEl.textContent = nextTitle;
+                    document.title = "MewX's Blog | " + nextTitle;
+                }
+                if (subtitleEl) {
+                    const nextSubtitle = activePanel.dataset.subtitle || '';
+                    subtitleEl.textContent = nextSubtitle;
+                    subtitleEl.hidden = nextSubtitle.length === 0;
+                }
+                document.documentElement.lang = targetLang === 'zh' ? 'zh-CN' : targetLang;
+
+                initPanelMedia(activePanel);
+
+                if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
+                    const url = new URL(window.location.href);
+                    if (targetLang === origLang) {
+                        url.searchParams.delete('lang');
+                    } else {
+                        url.searchParams.set('lang', targetLang);
+                    }
+                    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+                }
+            }
+
+            switchBtns.concat(inlineSwitchers).forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    setActiveLang(btn.dataset.langSwitch, true);
+                });
+            });
+
+            // Default to original language unless a valid ?lang= parameter is explicitly provided
+            const urlLang = new URLSearchParams(window.location.search).get('lang');
+            setActiveLang(urlLang && panelsByLang.has(urlLang) ? urlLang : origLang, false);
+        })();
+    </script>
 </body>
 </html>

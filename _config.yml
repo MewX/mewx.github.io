@@ -16,6 +16,10 @@ exclude: ["README.md", "changelog.md", "Gemfile.lock"]
 gems: [jekyll-paginate]
 future: true
 
+collections:
+  translations:
+    output: false
+
 # Blog info
 title : MewX's Homepage
 author: MewX
