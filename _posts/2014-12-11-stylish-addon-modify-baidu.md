@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [web]
+lang: zh
 ---
 
 新版的百度主页可以自定义主页背景，于是终于想试试这个功能了，添加了一张K-ON的壁纸上去，结果搜索框和LOGO把萌妹子的脸遮住了有木有！我需要透明的搜索框和LOGO啊！然后自己在“审查元素”里面把这部分的CSS添加了一个opacity属性（透明度），立刻和谐了很多，但是手动修改完全不方便啊，于是鸡冻地想写个插件了 O(∩_∩)O ~

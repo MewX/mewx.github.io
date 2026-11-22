@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [web, php]
+lang: zh
 ---
 
 同样是[`云翼计划`](http://www.aliyun.com/act/aliyun/campus.html)弄到的ECS，手头上几个域名就拿出来使用了，同时还配备了SSL证书。这里做一个记录~

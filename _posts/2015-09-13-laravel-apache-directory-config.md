@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [web, php]
+lang: zh
 ---
 
 阿里云这个月推出了[`云翼计划`](http://www.aliyun.com/act/aliyun/campus.html)，让学生党可以低价(10CNY/M)购买阿里的低配ECS虚拟机，这大概是国内科技公司对学生做的较大的一次优惠了吧 =。=

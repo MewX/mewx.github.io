@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [linux, web]
+lang: en
 ---
 
 Recently, I just applied `Let's encrypt` in my dissertation [web app](https://mse.mewx.org/).

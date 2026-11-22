@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [android, app, life]
+lang: zh
 ---
 
 还是说说app的事情，“轻小说文库”是新版的Material风格的app，由于官方网站用户量大，即使没有登陆市场，app也能拥有很多用户量。在去年的时候设计没有思路，做了一个比较简易的app，兼容安卓2.3，后来有了设计方案就重新制作了，原来的代码保留了35%，新版的总代码（包括布局）有20k行以上，兼容旧版存档。

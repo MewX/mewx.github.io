@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [web]
+lang: zh
 ---
 
 之前由于学校强制的选修课，接触了尔雅通识课这个网络教学平台，然后由于需要提交作业以及线上作业，发现了“一个名叫尔雅通识课题库”的网站，而且声称开源，所以很有好感。

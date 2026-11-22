@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [crack, android]
+lang: en
 ---
 
 ## Background

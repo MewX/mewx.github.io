@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [life, crack, java]
+lang: en
 ---
 
 ## TL;DR

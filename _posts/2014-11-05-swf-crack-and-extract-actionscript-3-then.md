@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [flash, crack, 汉化, python]
+lang: zh
 ---
 
 本篇是针对上一篇未完成的研究进行的补充，对于无法显示中文、改过脚本无法导入回去等问题都进行解决。

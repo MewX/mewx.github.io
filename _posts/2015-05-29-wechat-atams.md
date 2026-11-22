@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [php, web]
+lang: zh
 ---
 
 因为参加一个比赛，这两天爆肝写代码啊，累伤掉了，两天熬到4点。

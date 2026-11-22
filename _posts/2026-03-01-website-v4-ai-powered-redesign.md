@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [web, life, ai]
+lang: en
 ---
 
 Today marks a significant milestone for this website - the launch of version 4! What makes this update special isn't just the modern design, but how it was built: entirely through collaboration with AI.

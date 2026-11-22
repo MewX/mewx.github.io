@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [linux]
+lang: en
 ---
 
 I have a LaTeX assignment, but I don't want to install `tex live` on my own laptop because it contains thousands of small files. Maybe it can slightly protect my hard driver. Then I have to find a way to compile the LaTeX files.

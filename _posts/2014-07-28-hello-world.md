@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [web, test]
+lang: en
 ---
 　　{{ page.title }}
 　　  

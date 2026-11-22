@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [android, app]
+lang: zh
 ---
 
 第一次正式写安卓app，是使用wenku8.com的API开发的叫“轻小说文库”的app。之前准备的比较充足，国内主要应用市场都通过了个人开发者认证，直接可以上传应用了。结果昨天gradle批量生产完各渠道包后逐一提交发现个人开发者果然由于法律责任什么的不能那么轻松提交app啊！

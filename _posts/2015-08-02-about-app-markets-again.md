@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [android, app]
+lang: zh
 ---
 
 [上次说到]({{ site.baseurl }}/blog/201507/about-app-markets/)提交多个市场均以失败告终，这几天有了新的进展，特别有莫名的喜感！

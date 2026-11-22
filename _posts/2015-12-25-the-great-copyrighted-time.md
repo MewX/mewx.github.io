@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [life]
+lang: zh
 ---
 
 事情还得从8月1日被`wenku8.com`的站长通知安卓app与版权公司合作说起。

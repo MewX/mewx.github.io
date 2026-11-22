@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [flash, crack, 汉化]
+lang: zh
 ---
 
 最近受某人委托研究一下某个游戏的汉化，发现这游戏完全是用Flash写的，主程序也是Adobe Flash导出的exe程序，其他的资源也都是在swf中。

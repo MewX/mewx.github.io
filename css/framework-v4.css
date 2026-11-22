@@ -339,17 +339,57 @@ body {
     flex-shrink: 0;
 }
 
+.list-item-titles {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
 .list-item-title {
     font-family: 'Lora', serif;
     font-size: 1.0625rem;
     color: var(--text-dark);
     margin: 0;
-    flex-grow: 1;
     transition: color 0.3s ease;
 }
 
 .list-item:hover .list-item-title {
     color: var(--primary);
+}
+
+.list-item-translations {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.list-item-translation {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--text-light);
+    font-family: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+}
+
+.list-item-lang-badge {
+    display: inline-block;
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: rgba(33, 150, 243, 0.1);
+    color: var(--primary-dark);
+    border: 1px solid rgba(33, 150, 243, 0.22);
+}
+
+.list-item-translation-title {
+    color: var(--text-light);
 }
 
 /* Card List */

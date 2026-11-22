@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [win32, barcode]
+lang: zh
 ---
 
 EAN-13是商品中广泛使用的条码，今天上条码课（汗——）布置这个任务，咱就用Win32 API写了个简单的条码生成器，代码分享一下，如果有需要请自取。

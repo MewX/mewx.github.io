@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [hadoop, java]
+lang: zh
 ---
 
 这学期开设了Hadoop的课程，最近也是在做这方面的实验。

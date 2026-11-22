@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [life, algorithm]
+lang: en
 ---
 
 Today is my first time participating ACM/ICPC, which is really a cruel competition.

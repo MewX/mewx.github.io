@@ -14,7 +14,7 @@ title: "- who is exploring new worlds!"
             <div class="post-translations">
                 {% for t in post_translations %}
                 <div class="post-translation-item">
-                    <span class="post-translation-badge">{% if t.lang == "zh" %}中文{% elsif t.lang == "en" %}EN{% else %}{{ t.lang | upcase }}{% endif %}{% if t.translation_type == "ai" %} · AI{% elsif t.translation_type == "ai-edited" %} · AI+{% endif %}</span>
+                    <span class="post-translation-badge">{% if t.lang == "zh" %}中文{% elsif t.lang == "en" %}EN{% else %}{{ t.lang | upcase }}{% endif %}</span>
                     <span class="post-translation-title">{{ t.title }}</span>
                 </div>
                 {% endfor %}

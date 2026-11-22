@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [life]
+lang: en
 ---
 
 As an engineer, I am used to debugging complex systems. Usually, this involves a terminal, some coffee, and tracking down a rogue line of code.

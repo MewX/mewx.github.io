@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [algorithm]
+lang: en
 ---
 
 It's been long time not writing a post, and I decide to write post in English.

@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [python, web]
+lang: zh
 ---
 
 突然发现网易《风暴英雄》激活码每天都会在新闻页面底部贴上，自己也是很想体验一下这款游戏，谕示在想开机的时候是否可以用闲置计算能力在后台跑一个随时检索是否有新帖的工具呢？

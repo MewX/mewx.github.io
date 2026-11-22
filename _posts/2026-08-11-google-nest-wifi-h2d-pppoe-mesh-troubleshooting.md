@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [hardware, life]
+lang: en
 ---
 
 ## TL;DR - the fixes, if a search engine sent you here

@@ -7,6 +7,7 @@ comments: true
 author: MewX
 published: true
 categories: [life]
+lang: en
 ---
 
 As everyone knows, COVID-19 has been spreading rapidly across the whole world.
