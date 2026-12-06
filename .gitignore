@@ -6,4 +6,5 @@ _temp/
 *.lock
 *.directory
 *.swp
+*:Zone.Identifier
 node_modules/
