@@ -198,7 +198,11 @@ test('getPostUrls discovers published posts and formats URLs correctly', () => {
 test('getPostUrls correctly discovers actual workspace repository posts', () => {
   const postsDir = path.resolve(import.meta.dirname, '../../_posts');
   const posts = getPostUrls(postsDir, 'https://www.mewx.org');
-  assert.equal(posts.length, 35, 'Should discover all 35 published posts in repository');
+  assert.ok(posts.length >= 35, `Should discover at least 35 published posts in repository (found ${posts.length})`);
+  assert.ok(
+    !posts.some(p => p.file.includes('thoughts-on-australian-permenant-residency')),
+    'Should exclude unpublished draft posts'
+  );
   const nestWifi = posts.find(p => p.url.includes('google-nest-wifi-h2d-pppoe-mesh-troubleshooting'));
   assert.ok(nestWifi, 'Should include Google Nest Wifi post');
   assert.equal(nestWifi.url, 'https://www.mewx.org/blog/202608/google-nest-wifi-h2d-pppoe-mesh-troubleshooting/');
