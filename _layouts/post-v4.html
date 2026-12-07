@@ -594,6 +594,20 @@
         }
     }
 </style>
+<noscript>
+    <style>
+        .post-lang-bar,
+        .translation-notice-link {
+            display: none;
+        }
+        .post-lang-panel[hidden] {
+            display: block;
+            margin-top: 3rem;
+            padding-top: 2.5rem;
+            border-top: 2px dashed rgba(156, 39, 176, 0.25);
+        }
+    </style>
+</noscript>
 
 <body>
     {% include navigation-v4.html %}
@@ -642,12 +656,12 @@
                 </div>
             </div>
 
-            <div class="post-lang-panel is-active" data-lang="{{ orig_lang | escape }}" data-is-original="true" data-title="{{ page.title | escape }}" data-subtitle="{{ page.subtitle | default: '' | escape }}">
+            <div class="post-lang-panel is-active" lang="{% if orig_lang == 'zh' %}zh-CN{% else %}{{ orig_lang | escape }}{% endif %}" data-lang="{{ orig_lang | escape }}" data-is-original="true" data-title="{{ page.title | escape }}" data-subtitle="{{ page.subtitle | default: '' | escape }}">
                 {{ content }}
             </div>
 
             {% for t in post_translations %}
-            <div class="post-lang-panel" data-lang="{{ t.lang | escape }}" data-is-original="false" data-title="{{ t.title | escape }}" data-subtitle="{{ t.subtitle | default: '' | escape }}" hidden>
+            <div class="post-lang-panel" lang="{% if t.lang == 'zh' %}zh-CN{% else %}{{ t.lang | escape }}{% endif %}" data-lang="{{ t.lang | escape }}" data-is-original="false" data-title="{{ t.title | escape }}" data-subtitle="{{ t.subtitle | default: '' | escape }}" hidden>
                 <div class="translation-notice">
                     <span class="translation-notice-text">
                         {% if t.translation_type == "human" %}
@@ -827,13 +841,21 @@
                 initPanelMedia(activePanel);
 
                 if (updateUrl && window.history && typeof window.history.replaceState === 'function') {
-                    const url = new URL(window.location.href);
-                    if (targetLang === origLang) {
-                        url.searchParams.delete('lang');
-                    } else {
-                        url.searchParams.set('lang', targetLang);
+                    try {
+                        const host = window.location.hostname || '';
+                        const isArchiveReplay = host === 'web.archive.org' || host.endsWith('.archive.org');
+                        if (!isArchiveReplay) {
+                            const url = new URL(window.location.href);
+                            if (targetLang === origLang) {
+                                url.searchParams.delete('lang');
+                            } else {
+                                url.searchParams.set('lang', targetLang);
+                            }
+                            window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+                        }
+                    } catch (_err) {
+                        // Ignore History API errors in sandboxed or archive replay environments
                     }
-                    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
                 }
             }
 
