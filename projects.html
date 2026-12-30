@@ -61,7 +61,8 @@ description: "A collection of open-source projects I've created and maintained o
 
     .project-stats {
         display: flex;
-        gap: 1.5rem;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
         margin-bottom: 1.5rem;
         font-family: 'Inter', sans-serif;
     }
@@ -192,11 +193,11 @@ description: "A collection of open-source projects I've created and maintained o
                 <div class="project-stats">
                     <div class="project-stat">
                         <i class="fas fa-star"></i>
-                        <span>2.5k+ stars</span>
+                        <span>4.1k+ stars</span>
                     </div>
                     <div class="project-stat">
                         <i class="fas fa-code-branch"></i>
-                        <span>312 forks</span>
+                        <span>540+ forks</span>
                     </div>
                 </div>
                 <div class="project-tags">
@@ -215,41 +216,82 @@ description: "A collection of open-source projects I've created and maintained o
             </div>
         </div>
 
-        <!-- CROSS CHANNEL -->
+        <!-- Netcat NG -->
         <div class="project-card">
             <div class="project-header">
                 <h2>
-                    CROSS † CHANNEL
-                    <span class="status-badge status-archived">Legacy</span>
+                    Netcat NG
+                    <span class="status-badge status-active">Active</span>
                 </h2>
-                <div class="project-type">Localization Project</div>
+                <div class="project-type">Android Application</div>
             </div>
             <div class="project-body">
                 <p class="project-description">
-                    Chinese localization project for CROSS † CHANNEL, including full translation texts 
-                    and cross-platform porting source code. All translations and scripts are open for 
-                    learning and modification.
+                    A modern, serverless, open-source Netcat &amp; raw TCP/UDP binary/ELF streaming client
+                    for Android. Features chained Quick Flows, an nc -l listener, UTF-8/HEX socket terminal,
+                    TLS/proxy support, and portable preset packs with zero ads or tracking.
+                </p>
+                <div class="project-stats">
+                    <div class="project-stat">
+                        <i class="fab fa-google-play"></i>
+                        <span>Google Play &amp; FOSS</span>
+                    </div>
+                    <div class="project-stat">
+                        <i class="fas fa-scale-balanced"></i>
+                        <span>Apache-2.0</span>
+                    </div>
+                </div>
+                <div class="project-tags">
+                    <span class="project-tag">Kotlin</span>
+                    <span class="project-tag">Android</span>
+                    <span class="project-tag">Jetpack Compose</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/MewX/netcat-ng" target="_blank" rel="noopener noreferrer" class="project-link project-link-primary">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                    <a href="https://nc.mewx.org/" target="_blank" rel="noopener noreferrer" class="project-link project-link-secondary">
+                        <i class="fas fa-globe"></i> Visit Site
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PS5 Official Firmware List -->
+        <div class="project-card">
+            <div class="project-header">
+                <h2>
+                    PS5 Firmware List
+                    <span class="status-badge status-maintained">Maintained</span>
+                </h2>
+                <div class="project-type">Web Reference &amp; Data Index</div>
+            </div>
+            <div class="project-body">
+                <p class="project-description">
+                    Community-maintained PlayStation 5 official firmware checksum index covering update
+                    and recovery PS5UPDATE.PUP images since 1.x. Features instant SHA-256/MD5 lookup, static
+                    JSON APIs, and Sony updatelist.xml documentation.
                 </p>
                 <div class="project-stats">
                     <div class="project-stat">
                         <i class="fas fa-star"></i>
-                        <span>269 stars</span>
+                        <span>28 stars</span>
                     </div>
                     <div class="project-stat">
-                        <i class="fas fa-code-branch"></i>
-                        <span>31 forks</span>
+                        <i class="fas fa-shield-halved"></i>
+                        <span>SHA-256 &amp; MD5</span>
                     </div>
                 </div>
                 <div class="project-tags">
-                    <span class="project-tag">Ren'Py</span>
-                    <span class="project-tag">Localization</span>
-                    <span class="project-tag">Translation</span>
+                    <span class="project-tag">PlayStation 5</span>
+                    <span class="project-tag">Python</span>
+                    <span class="project-tag">Checksums</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/MewX/cross-channel_chinese-localization_project" target="_blank" class="project-link project-link-primary">
+                    <a href="https://github.com/MewX/ps5-official-firmware-list" target="_blank" rel="noopener noreferrer" class="project-link project-link-primary">
                         <i class="fab fa-github"></i> View on GitHub
                     </a>
-                    <a href="http://crosschannel.games/" target="_blank" class="project-link project-link-secondary">
+                    <a href="https://ps5.mewx.org/" target="_blank" rel="noopener noreferrer" class="project-link project-link-secondary">
                         <i class="fas fa-globe"></i> Visit Site
                     </a>
                 </div>
@@ -287,6 +329,47 @@ description: "A collection of open-source projects I've created and maintained o
                     </a>
                     <a href="https://sample.doubak.com" target="_blank" class="project-link project-link-secondary">
                         <i class="fas fa-box-archive"></i> My Archive
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CROSS CHANNEL -->
+        <div class="project-card">
+            <div class="project-header">
+                <h2>
+                    CROSS † CHANNEL
+                    <span class="status-badge status-archived">Legacy</span>
+                </h2>
+                <div class="project-type">Localization Project</div>
+            </div>
+            <div class="project-body">
+                <p class="project-description">
+                    Chinese localization project for CROSS † CHANNEL, including full translation texts 
+                    and cross-platform porting source code. All translations and scripts are open for 
+                    learning and modification.
+                </p>
+                <div class="project-stats">
+                    <div class="project-stat">
+                        <i class="fas fa-star"></i>
+                        <span>285 stars</span>
+                    </div>
+                    <div class="project-stat">
+                        <i class="fas fa-code-branch"></i>
+                        <span>33 forks</span>
+                    </div>
+                </div>
+                <div class="project-tags">
+                    <span class="project-tag">Ren'Py</span>
+                    <span class="project-tag">Localization</span>
+                    <span class="project-tag">Translation</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/MewX/cross-channel_chinese-localization_project" target="_blank" class="project-link project-link-primary">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                    <a href="http://crosschannel.games/" target="_blank" class="project-link project-link-secondary">
+                        <i class="fas fa-globe"></i> Visit Site
                     </a>
                 </div>
             </div>
